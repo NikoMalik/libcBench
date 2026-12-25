@@ -66,6 +66,12 @@ class HarnessTest(unittest.TestCase):
         self.assertEqual({r["impl"] for r in rows}, {"pg83/str"})
         self.assertCountEqual([r["bench"] for r in rows], record.BENCH_ORDER)
 
+    @unittest.skipUnless(os.uname().machine == "x86_64", "NikoMalik/str requires x86-64")
+    def test_nikomalik_str(self):
+        rows = self.invoke("bench", "-m", "sweep", "-i", "NikoMalik/str", "--sizes", "64", "--align", "aligned")
+        self.assertEqual({r["impl"] for r in rows}, {"NikoMalik/str"})
+        self.assertCountEqual([r["bench"] for r in rows], record.BENCH_ORDER)
+
     @unittest.skipUnless(os.uname().machine == "x86_64", "ClickHouse dispatch requires x86-64")
     def test_clickhouse(self):
         listing = subprocess.check_output([BUILD / "bench", "--list"], text=True)

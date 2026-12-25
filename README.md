@@ -6,7 +6,7 @@ How fast, and how correct, are `memcpy`, `memmove`, `memset`, `memcmp`, `bcmp`, 
 `strlen` in different C libraries?
 
 libcBench measures them in glibc, musl, llvm-libc, Zig, uClibc-ng, FreeBSD libc, bionic, ARM
-optimized-routines, StringZilla, pg83/str, Folly, ClickHouse and other implementations
+optimized-routines, StringZilla, pg83/str, NikoMalik/str, Folly, ClickHouse and other implementations
 on x86_64 and aarch64. It also tests each implementation against the edge cases of
 the C standard.
 
@@ -45,6 +45,7 @@ We kept the original AOR results.
 | `aor`, `aor-*` | ARM optimized-routines: generic, `-simd`, `-scalar`, `-mte`, `-sve`, `-sve2`, `-mops`, and `-nt` (bionic's non-temporal variant for Oryon) | | yes |
 | `stringzilla-<isa>` | StringZilla | yes | yes |
 | `pg83/str` | [pg83/str](https://github.com/pg83/str) built with its own compiler, `strcc.py`. The library selects kernels at startup. | yes | |
+| `NikoMalik/str` | [NikoMalik/str](https://github.com/NikoMalik/str), a fork of pg83/str in plain assembly, built from `str.S`. The library selects kernels at startup. | yes | |
 | `folly` | [Folly](https://github.com/meta/folly) `memcpy`, `memmove` and `memset` | AVX2 required. The copy and move routines share an entry point. | Folly's ifunc resolvers select from its bundled Arm optimized routines. |
 | `clickhouse` | [ClickHouse](https://github.com/ClickHouse/ClickHouse/tree/54c6a0e137058eff96e0dc27223c95fa6937e9cd/contrib/libllvmlibc-cmake/string) `memcpy`, `memmove`, `memset`, `memchr` and `strlen` | x86-64-v3 with runtime AVX-512 dispatch | |
 | `clickhouse-<isa>` | ClickHouse's former `inline_memcpy` compiled at each ISA level | yes | |

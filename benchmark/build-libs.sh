@@ -181,6 +181,12 @@ if [ $ARCH = x86_64 ]; then
     -o "$o/libstr.a" --out "$o"
   extract pg83 "$B/lib/libpg83_str.a" "$o/libstr.o"
 
+  log "NikoMalik/str (x86_64)"
+  o=$B/obj/nikomalik-str
+  mkdir -p "$o"
+  $CC -c deps/nikomalik-str/str.S -o "$o/libstr.o"
+  extract nikomalik_str "$B/lib/libnikomalik_str.a" "$o/libstr.o"
+
   log "ClickHouse (x86-64-v3 with runtime AVX-512 dispatch)"
   # Compile both translation units intact to keep ClickHouse's startup CPU detection.
   o=$B/obj/clickhouse
@@ -296,6 +302,7 @@ extract folly "$B/lib/libfolly.a" "$o"/*.o
   echo "folly: $(git -C deps/folly rev-parse HEAD)"
   if [ "$ARCH" = x86_64 ]; then
     echo "pg83/str: $(git -C deps/pg83-str rev-parse HEAD)"
+    echo "NikoMalik/str: $(git -C deps/nikomalik-str rev-parse HEAD)"
     echo "clickhouse: $(git -C deps/clickhouse-dispatch rev-parse HEAD)"
     echo "clickhouse llvm-project: $(git -C deps/clickhouse-llvm rev-parse HEAD)"
   fi
